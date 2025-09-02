@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cookie Test PoC</title>
+</head>
+<body>
+  <h2>MyFitnessPal Cookie Test</h2>
+  <button id="checkCookies">Check Cookies</button>
+  <pre id="output"></pre>
+
+  <script>
+    document.getElementById('checkCookies').addEventListener('click', () => {
+      // Reads all accessible cookies (HttpOnly cookies won't appear)
+      const cookies = document.cookie;
+      document.getElementById('output').textContent = cookies || "No readable cookies (HttpOnly set)";
+    });
+  </script>
+</body>
+</html>
